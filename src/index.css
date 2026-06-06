@@ -1,0 +1,28 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:#f3f4f6;
+  color:#111827;
+}
+
+button{
+  transition:0.3s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  opacity:0.95;
+}
+
+input,
+select,
+textarea{
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  outline:none;
+}
