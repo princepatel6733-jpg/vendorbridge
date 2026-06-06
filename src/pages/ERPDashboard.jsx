@@ -1,11 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
 import Vendors from "./Vendors";
 import RFQ from "./RFQ";
 import Comparison from "./Comparison";
 import Approval from "./Approval";
+import Invoice from "./Invoice";
 
 function ERPDashboard({ onLogout }) {
   const [page, setPage] = useState("dashboard");
+
+  const [stats, setStats] = useState({
+    vendors: 0,
+    rfqs: 0,
+    quotations: 0,
+    approvals: 0,
+    invoices: 0,
+  });
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/dashboard")
+      .then((res) => res.json())
+      .then((data) => {
+        setStats(data);
+      })
+      .catch(console.error);
+  }, []);
 
   return (
     <div
@@ -19,7 +38,8 @@ function ERPDashboard({ onLogout }) {
       <div
         style={{
           width: "280px",
-          background: "linear-gradient(180deg,#6d28d9,#7c3aed)",
+          background:
+            "linear-gradient(180deg,#6d28d9,#7c3aed)",
           color: "white",
           padding: "20px",
           display: "flex",
@@ -36,27 +56,57 @@ function ERPDashboard({ onLogout }) {
           VendorBridge
         </h2>
 
-        <button style={menuBtn} onClick={() => setPage("dashboard")}>
+        <button
+          style={menuBtn}
+          onClick={() =>
+            setPage("dashboard")
+          }
+        >
           📊 Dashboard
         </button>
 
-        <button style={menuBtn} onClick={() => setPage("vendors")}>
+        <button
+          style={menuBtn}
+          onClick={() =>
+            setPage("vendors")
+          }
+        >
           🏢 Vendors
         </button>
 
-        <button style={menuBtn} onClick={() => setPage("rfq")}>
+        <button
+          style={menuBtn}
+          onClick={() =>
+            setPage("rfq")
+          }
+        >
           📄 RFQ
         </button>
 
-        <button style={menuBtn} onClick={() => setPage("quotation")}>
+        <button
+          style={menuBtn}
+          onClick={() =>
+            setPage("quotation")
+          }
+        >
           💰 Quotations
         </button>
 
-        <button style={menuBtn} onClick={() => setPage("approval")}>
+        <button
+          style={menuBtn}
+          onClick={() =>
+            setPage("approval")
+          }
+        >
           ✅ Approvals
         </button>
 
-        <button style={menuBtn} onClick={() => setPage("invoice")}>
+        <button
+          style={menuBtn}
+          onClick={() =>
+            setPage("invoice")
+          }
+        >
           🧾 Invoice
         </button>
 
@@ -85,7 +135,8 @@ function ERPDashboard({ onLogout }) {
             padding: "20px",
             borderRadius: "12px",
             marginBottom: "25px",
-            boxShadow: "0 0 10px rgba(0,0,0,0.1)",
+            boxShadow:
+              "0 0 10px rgba(0,0,0,0.1)",
           }}
         >
           <h2 style={{ margin: 0 }}>
@@ -96,7 +147,9 @@ function ERPDashboard({ onLogout }) {
         {/* Dashboard */}
         {page === "dashboard" && (
           <>
-            <h1>Dashboard Overview</h1>
+            <h1>
+              Dashboard Overview
+            </h1>
 
             <div
               style={{
@@ -108,23 +161,50 @@ function ERPDashboard({ onLogout }) {
               }}
             >
               <div style={card}>
-                <h2>120</h2>
-                <p>Total Vendors</p>
+                <h2>
+                  {stats.vendors}
+                </h2>
+                <p>
+                  Total Vendors
+                </p>
               </div>
 
               <div style={card}>
-                <h2>18</h2>
-                <p>Active RFQs</p>
+                <h2>
+                  {stats.rfqs}
+                </h2>
+                <p>Total RFQs</p>
               </div>
 
               <div style={card}>
-                <h2>5</h2>
-                <p>Pending Approvals</p>
+                <h2>
+                  {
+                    stats.quotations
+                  }
+                </h2>
+                <p>
+                  Total Quotations
+                </p>
               </div>
 
               <div style={card}>
-                <h2>42</h2>
-                <p>Invoices Generated</p>
+                <h2>
+                  {
+                    stats.approvals
+                  }
+                </h2>
+                <p>
+                  Total Approvals
+                </p>
+              </div>
+
+              <div style={card}>
+                <h2>
+                  {stats.invoices}
+                </h2>
+                <p>
+                  Total Invoices
+                </p>
               </div>
             </div>
 
@@ -134,86 +214,67 @@ function ERPDashboard({ onLogout }) {
                 marginTop: "30px",
                 padding: "25px",
                 borderRadius: "12px",
-                boxShadow: "0 0 10px rgba(0,0,0,0.1)",
+                boxShadow:
+                  "0 0 10px rgba(0,0,0,0.1)",
                 color: "#111827",
               }}
             >
-              <h2>Procurement Workflow</h2>
+              <h2>
+                Procurement Workflow
+              </h2>
 
-              <p>✔ Vendor Management</p>
-              <p>✔ RFQ Creation</p>
-              <p>✔ Quotation Comparison</p>
-              <p>✔ Approval Workflow</p>
-              <p>✔ Invoice Management</p>
+              <p>
+                ✔ Vendor Management
+              </p>
+
+              <p>
+                ✔ RFQ Creation
+              </p>
+
+              <p>
+                ✔ Quotation Management
+              </p>
+
+              <p>
+                ✔ Quotation Comparison
+              </p>
+
+              <p>
+                ✔ Approval Workflow
+              </p>
+
+              <p>
+                ✔ Invoice Management
+              </p>
+
+              <p>
+                ✔ Dashboard Analytics
+              </p>
             </div>
           </>
         )}
 
         {/* Vendors */}
-        {page === "vendors" && <Vendors />}
+        {page === "vendors" && (
+          <Vendors />
+        )}
 
         {/* RFQ */}
         {page === "rfq" && <RFQ />}
 
         {/* Quotations */}
-        {page === "quotation" && <Comparison />}
+        {page === "quotation" && (
+          <Comparison />
+        )}
 
         {/* Approval */}
-        {page === "approval" && <Approval />}
+        {page === "approval" && (
+          <Approval />
+        )}
 
         {/* Invoice */}
         {page === "invoice" && (
-          <>
-            <h1>Invoice Management</h1>
-
-            <div
-              style={{
-                background: "white",
-                padding: "25px",
-                borderRadius: "12px",
-                boxShadow: "0 0 10px rgba(0,0,0,0.1)",
-                maxWidth: "700px",
-              }}
-            >
-              <h2>Invoice #INV-2026-001</h2>
-
-              <p>
-                <strong>Vendor:</strong> XYZ Solutions
-              </p>
-
-              <p>
-                <strong>PO Number:</strong> PO-2026-001
-              </p>
-
-              <p>
-                <strong>Subtotal:</strong> ₹12,000
-              </p>
-
-              <p>
-                <strong>GST (18%):</strong> ₹2,160
-              </p>
-
-              <hr />
-
-              <h2>Total: ₹14,160</h2>
-
-              <div
-                style={{
-                  display: "flex",
-                  gap: "15px",
-                  marginTop: "20px",
-                }}
-              >
-                <button style={actionBtn}>
-                  Download PDF
-                </button>
-
-                <button style={actionBtn}>
-                  Print Invoice
-                </button>
-              </div>
-            </div>
-          </>
+          <Invoice />
         )}
       </div>
     </div>
@@ -225,7 +286,8 @@ const menuBtn = {
   marginBottom: "12px",
   border: "none",
   borderRadius: "10px",
-  background: "rgba(255,255,255,0.15)",
+  background:
+    "rgba(255,255,255,0.15)",
   color: "white",
   fontSize: "18px",
   cursor: "pointer",
@@ -247,17 +309,9 @@ const card = {
   padding: "25px",
   borderRadius: "12px",
   textAlign: "center",
-  boxShadow: "0 0 10px rgba(0,0,0,0.1)",
+  boxShadow:
+    "0 0 10px rgba(0,0,0,0.1)",
   color: "#111827",
-};
-
-const actionBtn = {
-  padding: "12px 20px",
-  border: "none",
-  borderRadius: "8px",
-  background: "#6d28d9",
-  color: "white",
-  cursor: "pointer",
 };
 
 export default ERPDashboard;

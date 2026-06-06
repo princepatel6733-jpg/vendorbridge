@@ -3,8 +3,13 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
 
-const vendorRoutes = require("./routes/vendorRoutes");
 const authRoutes = require("./routes/authRoutes");
+const vendorRoutes = require("./routes/vendorRoutes");
+const rfqRoutes = require("./routes/rfqRoutes");
+const quotationRoutes = require("./routes/quotationRoutes");
+const approvalRoutes = require("./routes/approvalRoutes");
+const invoiceRoutes = require("./routes/invoiceRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 const app = express();
 
@@ -30,7 +35,7 @@ app.get("/", (req, res) => {
   });
 });
 
-// Health Check Route
+// Health Check
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
@@ -39,15 +44,34 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Auth Routes
+// Routes
 app.use("/api/auth", authRoutes);
 
-// Vendor Routes
 app.use("/api/vendors", vendorRoutes);
+
+app.use("/api/rfqs", rfqRoutes);
+
+app.use("/api/quotations", quotationRoutes);
+
+app.use("/api/approvals", approvalRoutes);
+
+app.use("/api/invoices", invoiceRoutes);
+
+app.use("/api/dashboard", dashboardRoutes);
+
+// 404 Route
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: "Route Not Found",
+  });
+});
 
 // Start Server
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
+  console.log(
+    `🚀 Server running on port ${PORT}`
+  );
 });
